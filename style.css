@@ -1,0 +1,226 @@
+
+:root {
+    --purple-100: hsl(254, 88%, 90%);
+    --purple-500: hsl(256, 67%, 59%);
+    --yellow-100: hsl(31, 66%, 93%);
+    --yellow-500: hsl(39, 100%, 71%);
+    --white: hsl(0, 0%, 100%);
+    --black: hsl(0, 0%, 7%);
+    --body-bg: hsl(0, 0%, 96%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--body-bg);
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* --- GRID CONTAINER --- */
+.container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, minmax(200px, auto));
+}
+
+/* --- BASE CARD STYLING --- */
+.card {
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card img {
+    height: 50%;
+    max-width: 100%;
+    display: block;
+}
+.card1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    background-color: var(--yellow-100);
+}
+.card1 h2 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 20px;
+}
+.card1 h2 span {
+    color: var(--purple-500);
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Card 2: Social Media 10x Faster with AI (Purple 500 background) */
+.card2 {
+    grid-column: 2 / 4;
+    grid-row: 1 / 3;
+    background-color: var(--purple-500);
+    color: var(--white);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+.card2 h1 {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+.card2 h1 span {
+    color: var(--yellow-500);
+    font-weight: 600;
+}
+.card2 .stars img {
+    width: 150px;
+    margin: 0 auto 8px;
+}
+.card2 .stars p {
+    font-size: 14px;
+    color: var(--purple-100);
+}
+
+/* Card 3: Schedule to social media (Purple 100 background) */
+.card3 {
+    grid-column: 4;
+    grid-row: 1 / 4;
+    background-color: var(--purple-100);
+}
+.card3 h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+.card3 p {
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--black);
+    margin-top: 15px;
+}
+
+/* Card 4: Write your content using AI (Yellow 500 background) */
+.card4 {
+    grid-column: 1;
+    grid-row: 3 / 5;
+    background-color: var(--yellow-500);
+}
+.card4 h3 {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 20px;
+}
+
+/* Card 5: Manage multiple accounts and platforms (White background) */
+.card5 {
+    grid-column: 2;
+    grid-row: 3;
+}
+.card5 img {
+    margin-bottom: 15px;
+}
+.card5 h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--black);
+}
+
+/* Card 6: Maintain a consistent posting schedule (Yellow 500 background) */
+.card6 {
+    grid-column: 3;
+    grid-row: 3;
+    background-color: var(--yellow-500);
+}
+.card6 h3 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--black);
+    margin-bottom: 15px;
+}
+
+/* Card 7: Grow followers with non-stop content (Purple 500 background) */
+.card7 {
+    grid-column: 3 / 5;
+    grid-row: 4;
+    background-color: var(--purple-500);
+    color: var(--white);
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+.card7 img {
+    max-width: 50%;
+}
+.card7 h3 {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Card 8: Faster audience growth (White background) */
+.card8 {
+    grid-column: 2;
+    grid-row: 4;
+}
+.card8 h1 {
+    font-size: 48px;
+    font-weight: 500;
+    color: var(--black);
+}
+.card8 h3 {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 15px;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets / Medium Screen Sizes */
+@media (max-width: 950px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+    .card1, .card2, .card3, .card4, .card5, .card6, .card7, .card8 {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .card7 {
+        flex-direction: column;
+    }
+    .card7 img {
+        max-width: 100%;
+    }
+}
+
+/* Mobile Screen Sizes */
+@media (max-width: 550px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
